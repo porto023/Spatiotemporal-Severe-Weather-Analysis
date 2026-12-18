@@ -25,7 +25,7 @@ As the climate changes, it can be complicated to visualize how and where changes
 
 #### Data:
 
-The data used for this project included **[2020 census county boundaries](https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/USA_Census_Counties/FeatureServer)** and storm event location & detail CSVs downloaded from **[NOAA's SWDI](https://www.ncei.noaa.gov/maps/swdi/)**. Examining the data, the best and most complete data seems to begin in 1996. With this in mind (considering that this project was initiated Fall 2026, so 2026 would have still been incomplete), only data from 2000 to 2025 were used in the analysis. Sample pre-downloaded SWDI data tables for 2024 & 2025 are available in the "sample_data" folder. Note that these files are compressed due to file size and must be decompressed prior to being used in the script. 
+The data used for this project included **[2020 census county boundaries](https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/USA_Census_Counties/FeatureServer)** and storm event location & detail CSVs downloaded from **[NOAA's SWDI](https://www.ncei.noaa.gov/maps/swdi/)**. Examining the data, the best and most complete SWDI data seems to begin in 1996. With this in mind (considering that this project was initiated Fall 2026, so 2026 would have still been incomplete), only data from 2000 to 2025 were used in the analysis. Sample pre-downloaded SWDI data tables for 2024 & 2025 are available in the "sample_data" folder. Note that these files are compressed due to file size and must be decompressed prior to being used in the script. 
 
 #### Procedure:
 
@@ -39,7 +39,7 @@ The script was created for use as a notebook within an ArcGIS Pro project. The p
 
 Intermediate data is kept and can be located in the user-specified geodatabase if data examination is preferred. 
 
-Initially, the storm location data for all years is loaded into the map as points. Then the county data is pulled in from Living Atlas. Once the data is in the project, the present years are iterated through to fully produce a unique county layer with compiled county storm data for one year at a time. Once county storm data is produced for all years, those layers are merged into one large feature layer, which is then used to create a space-time cube. Finally, the resulting cube is used for county trend analysis, emerging hotspot analysis, and time series clustering data for storm frequency, total cost, and total fatalities. 
+Initially, the storm location data for all years are loaded into the map as points. Then the county data is pulled into the project from Living Atlas. Once all location and county data is in the project, the storm data years are iterated through one by one to fully produce a unique county layer with compiled county storm data for one year at a time. Once county storm data is produced for all years, those layers are merged into one large feature layer, which is then used to create a space-time cube. Finally, the resulting cube is used for county trend analysis, emerging hotspot analysis, and time series clustering data for storm frequency, total cost, and total fatalities. 
 
 #### Flow Diagram:
 
@@ -47,11 +47,11 @@ Initially, the storm location data for all years is loaded into the map as point
 
 ## Results
 
-When analyzing the data from 2000 to 2025, the analyses produced a range of results, some of which were very interesting, and some less so. Overall, it seemed like the clustering analyses struggled with the cost and fatality data. In the raw data animations, these appear much less clustered than the frequency to begin with, so it would stand to reason that the clustering algorithms may not produce compelling results with those data.
+When analyzing the data from 2000 to 2025, the analyses produced a range of results, some of which were very interesting, and some less so. Overall, it seemed like the clustering analyses struggled with the cost and fatality data. At a glance (based on the raw data animations), these appear to be much less clustered than the frequency to begin with, so it would stand to reason that the clustering algorithms may not produce compelling results with those data.
 
 #### Raw data visualization:
 
-The raw county data shows a simple series of maps for each variable. Although there were some outliers, the frequency and cost maps show some promising patterns when examining on a surface level.
+The raw county data shows a simple series of maps for each variable. Although there were some outliers which posed challenges for effectively visualizing the data, the frequency and cost maps show some promising patterns when examined at the surface level.
 
 *In these visualizations, the total data from all years combined have been classified using quantiles.*
 
@@ -69,7 +69,7 @@ The raw county data shows a simple series of maps for each variable. Although th
 
 #### Trend Analysis:
 
-These maps show each county's individual trends without considering neighbors or clusters. This allows for good visualization of very specific trends which may be hidden by other analyses.
+These maps show each county's individual trends without considering neighbors or clusters. This allows for visualization of very specific trends which may be hidden by other analyses.
 
 ![Frequency trend analysis](/assets/trends_frequency.jpg)
 
@@ -79,7 +79,7 @@ These maps show each county's individual trends without considering neighbors or
 
 #### Emerging Hotspot Analysis:
 
-The emerging frequency hotspot map is very interesting, showing various cold spots over the western United States, but hot spots along the central east coast. However, the cost and fatality emerging hotspot maps are fairly lackluster, with very limited hot and cold spots of any kind.
+The emerging frequency hotspot map is very interesting, generally showing various cold spots over the western United States, but hot spots along the central east coast. However, the cost and fatality emerging hotspot maps are fairly lackluster, with very limited hot and cold spots of any kind.
 
 ![Frequency hotspot analysis](/assets/eha_freq.jpg)
 
@@ -89,7 +89,7 @@ The emerging frequency hotspot map is very interesting, showing various cold spo
 
 #### Time Series Clustering:
 
-I'm not very sure that this analysis needs to be included, considering how limited the results turned out. The analysis should cluster counties based on similar spatiotemporal patterns over time, but it seems that there were very few patterns to match.
+It could be argued that this analysis does not need to be included, considering how limited the results turned out. The analysis should cluster counties based on similar spatiotemporal patterns over time, but it seems that there were very few patterns to match.
 
 ![Frequency time series clustering](/assets/tsc_freq.jpg)
 
@@ -106,12 +106,11 @@ Limitations for this project include:
 * Spatial error - the dataset marks each storm event as a single point. However, storm events may cover large swaths of land, so point locations do not tell the whole story.
 * Temporal limitations - although the temporal coverage of the dataset is impressive, from a climatological standpoint, 26 years is quite short. Because of this, patterns could be difficult to identify.
 
-## Final Thoughts
-
-While some of the analyses performed did not yield very interesting results, the emerging hotspot frequency map, the trend maps, and the raw county data animations provided fairly compelling visuals to show some of the spatiotemporal patterns which are difficult to discern from the raw data tables. Some of the less-clustered raw data made for flat cluster analyses, but on a county-by-county basis, these trends are very interesting to look at. 
-
-
 ## Next Steps
 
 * Normalizing the cost (with amount of crop/infrastructure present) and fatality data (with population) to potentially produce more meaningful results.
-* Consider other parameters for the space-time cube temporal analyses to compare results.
+* Consider other parameters for the temporal space-time cube analyses to optimize and compare results.
+
+## Final Thoughts
+
+While some of the analyses performed did not yield very interesting results, the emerging hotspot frequency map, the trend maps, and the raw county data animations provided fairly compelling visuals to show some of the spatiotemporal patterns which are difficult to discern from the raw data tables. Some of the less-clustered raw data made for flat, ineffective cluster analyses, but the overall trends are very interesting to look at on a county-by-county basis. 
