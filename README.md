@@ -1,4 +1,4 @@
-# Severe Weather Frequency Analysis using NOAA Severe Weather Data Inventory (SWDI) Data
+# Spatiotemporal Severe Weather Analysis using NOAA Severe Weather Data Inventory (SWDI) Data
 
 ### Alaina Portoghese
 
