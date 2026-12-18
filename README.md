@@ -47,9 +47,11 @@ Initially, the storm location data for all years is loaded into the map as point
 
 ## Results
 
-When analyzing the data from 2000 to 2025, the analyses produced a range of results, some of which were very interesting, and some less so. The raw county storm data animations are fun to watch and show how the counties change over time for each variable. The 
+When analyzing the data from 2000 to 2025, the analyses produced a range of results, some of which were very interesting, and some less so. Overall, it seemed like the clustering analyses struggled with the cost and fatality data. In the raw data animations, these appear much less clustered than the frequency to begin with, so it would stand to reason that the clustering algorithms may not produce compelling results with those data.
 
 #### Raw data visualization:
+
+The raw county data shows a simple series of maps for each variable. Although there were some outliers, the frequency and cost maps show some promising patterns when examining on a surface level.
 
 *In these visualizations, the total data from all years combined have been classified using quantiles.*
 
@@ -67,6 +69,8 @@ When analyzing the data from 2000 to 2025, the analyses produced a range of resu
 
 #### Trend Analysis:
 
+These maps show each county's individual trends without considering neighbors or clusters. This allows for good visualization of very specific trends which may be hidden by other analyses.
+
 ![Frequency trend analysis](/assets/trends_frequency.jpg)
 
 ![Cost trend analysis](/assets/trends_cost.jpg)
@@ -74,6 +78,8 @@ When analyzing the data from 2000 to 2025, the analyses produced a range of resu
 ![Fatality Trend analysis](/assets/trends_fatalities.jpg)
 
 #### Emerging Hotspot Analysis:
+
+The emerging frequency hotspot map is very interesting, showing various cold spots over the western United States, but hot spots along the central east coast. However, the cost and fatality emerging hotspot maps are fairly lackluster, with very limited hot and cold spots of any kind.
 
 ![Frequency hotspot analysis](/assets/eha_freq.jpg)
 
@@ -83,6 +89,8 @@ When analyzing the data from 2000 to 2025, the analyses produced a range of resu
 
 #### Time Series Clustering:
 
+I'm not very sure that this analysis needs to be included, considering how limited the results turned out. The analysis should cluster counties based on similar spatiotemporal patterns over time, but it seems that there were very few patterns to match.
+
 ![Frequency time series clustering](/assets/tsc_freq.jpg)
 
 ![Cost time series clustering](/assets/tsc_cost.jpg)
@@ -91,6 +99,19 @@ When analyzing the data from 2000 to 2025, the analyses produced a range of resu
 
 ## Limitations
 
+Limitations for this project include:
+
+* Incomplete data - because the data has been compiled from various sources, there are some spatial and spatiotemporal data holes across certain parts of the dataset which likely caused some error in the analyses.
+* The dataset does not include wildfires - this makes sense, but because of climate differences across the country, it could be beneficial to add information about wildfire and its effects.
+* Spatial error - the dataset marks each storm event as a single point. However, storm events may cover large swaths of land, so point locations do not tell the whole story.
+* Temporal limitations - although the temporal coverage of the dataset is impressive, from a climatological standpoint, 26 years is quite short. Because of this, patterns could be difficult to identify.
+
+## Final Thoughts
+
+While some of the analyses performed did not yield very interesting results, the emerging hotspot frequency map, the trend maps, and the raw county data animations provided fairly compelling visuals to show some of the spatiotemporal patterns which are difficult to discern from the raw data tables. Some of the less-clustered raw data made for flat cluster analyses, but on a county-by-county basis, these trends are very interesting to look at. 
 
 
 ## Next Steps
+
+* Normalizing the cost (with amount of crop/infrastructure present) and fatality data (with population) to potentially produce more meaningful results.
+* Consider other parameters for the space-time cube temporal analyses to compare results.
